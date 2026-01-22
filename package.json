@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:angular-todo-app": "node dist/angular-todo-app/server/server.mjs"
+    "serve:ssr:angular-todo-app": "node dist/angular-todo-app/server/server.mjs",
+    "deploy": "ng deploy --base-href=/digital-boys-angular-todo-list/"
   },
   "prettier": {
     "printWidth": 100,
@@ -32,6 +33,11 @@
     "@angular/platform-server": "^21.1.0",
     "@angular/router": "^21.1.0",
     "@angular/ssr": "^21.1.1",
+    "@fortawesome/angular-fontawesome": "^4.0.0",
+    "@fortawesome/fontawesome-svg-core": "^7.1.0",
+    "@fortawesome/free-solid-svg-icons": "^7.1.0",
+    "angular-cli-ghpages": "^3.0.2",
+    "bulma": "^1.0.4",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
