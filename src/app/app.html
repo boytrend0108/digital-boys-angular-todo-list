@@ -1,55 +1,37 @@
 <div class="todoapp">
   <h1 class="todoapp__title">todos {{ todos.length }}</h1>
 
+  {{ title.errors | json }}
+
   <div class="todoapp__content">
     <header class="todoapp__header">
       <button type="button" class="todoapp__toggle-all active" data-cy="ToggleAllButton"></button>
 
-      <form>
+      <form (ngSubmit)="handleFormSubmit()" [formGroup]="todoForm">
         <input
           data-cy="NewTodoField"
           type="text"
           class="todoapp__new-todo"
+          [style.backgroundColor]="title.invalid && title.dirty ? '#f88' : ''"
           placeholder="What needs to be done?"
+          formControlName="title"
         />
       </form>
     </header>
 
     <section class="todoapp__main" data-cy="TodoList">
-      @for (todo of todos; track todo.id) {
-        <div data-cy="Todo" class="todo" [class.completed]="todo.completed">
-          <label class="todo__status-label">
-            <input type="checkbox" class="todo__status" [checked]="todo.completed" />
-          </label>
-
-          @if (editing) {
-            <form>
-              <input
-                data-cy="TodoTitleField"
-                type="text"
-                class="todo__title-field"
-                placeholder="Empty todo will be deleted"
-                value="Todo is being edited now"
-              />
-            </form>
-          } @else {
-            <ng-container>
-              <span data-cy="TodoTitle" class="todo__title"> {{ todo.title }} </span>
-
-              <button type="button" class="todo__remove" data-cy="TodoDelete">🗑️</button>
-            </ng-container>
-          }
-
-          <div class="modal overlay" [class.is-active]="false">
-            <div class="modal-background has-background-white-ter"></div>
-            <div class="loader"></div>
-          </div>
-        </div>
+      @for (todo of todos; track todo.id; let i = $index) {
+        <app-todo
+          [todo]="todo"
+          (delete)="deleteTodo(todo.id)"
+          (rename)="renameTodo(todo.id, $event)"
+          (toggle)="toggleTodo(todo.id)"
+        />
       }
     </section>
 
     <footer class="todoapp__footer" data-cy="Footer">
-      <span class="todo-count" data-cy="TodosCounter"> 3 items left </span>
+      <span class="todo-count" data-cy="TodosCounter"> {{ activeTodos.length }} items left </span>
 
       <nav class="filter" data-cy="Filter">
         <a href="#/" class="filter__link selected" data-cy="FilterLinkAll"> All </a>
@@ -65,3 +47,5 @@
     </footer>
   </div>
 </div>
+
+<router-outlet></router-outlet>
