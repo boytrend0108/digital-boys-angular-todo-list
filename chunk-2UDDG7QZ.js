@@ -1,0 +1,1 @@
+import{Ea as o,Xa as a,Ya as n,jb as p}from"./chunk-Y7R2LJGI.js";var i=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=o({type:t,selectors:[["app-about-page"]],decls:2,vars:0,template:function(e,m){e&1&&(a(0,"p"),p(1,"about-page works!"),n())},encapsulation:2})};export{i as AboutPage};
