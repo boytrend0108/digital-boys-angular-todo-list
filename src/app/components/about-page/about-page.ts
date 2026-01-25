@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-about-page',
@@ -6,6 +7,4 @@ import { Component } from '@angular/core';
   templateUrl: './about-page.html',
   styleUrl: './about-page.scss',
 })
-export class AboutPage {
-
-}
+export class AboutPage {}

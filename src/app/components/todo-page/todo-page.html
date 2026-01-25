@@ -1,5 +1,5 @@
 <div class="todoapp">
-  <h1 class="todoapp__title">todos {{ todos().length }}</h1>
+  <h1 class="todoapp__title">todos {{ (todos$ | async)?.length || 0 }}</h1>
 
   <div class="todoapp__content">
     <header class="todoapp__header">
@@ -9,7 +9,7 @@
     </header>
 
     <section class="todoapp__main" data-cy="TodoList">
-      @for (todo of todos(); track todo.id; let i = $index) {
+      @for (todo of visibleTodos$ | async; track todo.id; let i = $index) {
         <app-todo
           [todo]="todo"
           (delete)="deleteTodo(todo)"
@@ -20,15 +20,11 @@
     </section>
 
     <footer class="todoapp__footer" data-cy="Footer">
-      <span class="todo-count" data-cy="TodosCounter"> {{ activeTodos().length }} items left </span>
+      <span class="todo-count" data-cy="TodosCounter">
+        {{ (activeTodos$ | async)?.length }} items left
+      </span>
 
-      <nav class="filter" data-cy="Filter">
-        <a href="#/" class="filter__link selected" data-cy="FilterLinkAll"> All </a>
-
-        <a href="#/active" class="filter__link" data-cy="FilterLinkActive"> Active </a>
-
-        <a href="#/completed" class="filter__link" data-cy="FilterLinkCompleted"> Completed </a>
-      </nav>
+      <app-filters />
 
       <button type="button" class="todoapp__clear-completed" data-cy="ClearCompletedButton">
         Clear completed

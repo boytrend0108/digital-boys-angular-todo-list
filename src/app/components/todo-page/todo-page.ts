@@ -1,33 +1,58 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { TodoItem } from '../../types/todo';
 import { TodosService } from '../../services/todos-service';
 import { MessageService } from '../../services/message-service';
 import { TodoForm } from '../todo-form/todo-form';
 import { Todo } from '../todo/todo';
-import { App } from '../../app';
 import { Message } from '../message/message';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Filters } from '../filters/filters';
+import { ActivatedRoute } from '@angular/router';
+import { distinctUntilChanged, switchMap } from 'rxjs';
+
+type TodoStatus = 'all' | 'active' | 'completed';
 
 @Component({
   selector: 'app-todo-page',
-  imports: [TodoForm, Todo, Message],
+  imports: [TodoForm, Todo, Message, AsyncPipe, Filters],
   templateUrl: './todo-page.html',
   styleUrl: './todo-page.scss',
 })
 export class TodoPage {
-  todos = signal<TodoItem[]>([]);
-  activeTodos = computed(() => this.todos().filter((todo) => !todo.completed));
-  errorMessage = signal<string>('');
+  private todosService = inject(TodosService);
+  private messageService = inject(MessageService);
+  private route = inject(ActivatedRoute);
 
-  constructor(
-    private todosService: TodosService,
-    private messageService: MessageService,
-  ) {}
+  todos$ = this.todosService.todos$;
+  todos = toSignal(this.todos$, { initialValue: [] });
+  activeTodos$ = this.todos$.pipe(
+    distinctUntilChanged(),
+    switchMap((todos) => {
+      return [todos.filter((todo) => !todo.completed)];
+    }),
+  );
+  errorMessage = signal<string>('');
+  visibleTodos$ = this.route.params.pipe(
+    switchMap((params) => {
+      switch (params['status'] as TodoStatus) {
+        case 'active':
+          return this.activeTodos$;
+        case 'completed':
+          return this.todos$.pipe(
+            switchMap((todos) => {
+              return [todos.filter((todo) => todo.completed)];
+            }),
+          );
+        default:
+          return this.todos$;
+      }
+    }),
+  );
 
   ngOnInit(): void {
-    this.todosService.todos$.subscribe({
-      next: (todos) => {
-        this.todos.set(todos);
-      },
+    this.route.params.subscribe((params) => {
+      console.log(params);
     });
 
     this.todosService.loadTodos().subscribe({
