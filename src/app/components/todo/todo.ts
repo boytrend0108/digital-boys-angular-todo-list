@@ -17,7 +17,6 @@ import { TodoItem } from '../../types/todo';
   imports: [FormsModule],
   templateUrl: './todo.html',
   styleUrl: './todo.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Todo implements OnChanges {
   @Input() todo!: TodoItem;
